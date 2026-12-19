@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NaijaPulse brings you the latest Nigerian entertainment, celebrity, football and technology news.">
+<meta name="robots" content="index, follow">
+<title>NaijaPulse | Latest News</title>
+
+<!-- Replace with your approved AdSense publisher ID when approved -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+crossorigin="anonymous"></script>
+-->
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#171717;background:#f7f7f7;line-height:1.6}
+header{background:#111;color:white}
+.top{background:#f58220;padding:7px 5%;font-size:12px;color:#111}
+.head{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:29px;font-weight:900}
+.logo span{color:#f58220}
+.search{padding:11px;border:0;border-radius:5px;width:min(260px,48%)}
+nav{background:#222;padding:12px 5%;display:flex;gap:23px;overflow-x:auto}
+nav a{color:white;text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover{color:#f58220}
+.container{width:90%;max-width:1150px;margin:25px auto}
+.hero{background:#171717;color:white;padding:45px 30px;border-left:7px solid #f58220;border-radius:8px}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.2;margin:12px 0}
+.hero p{color:#ddd}
+.tag{color:#f58220;font-weight:bold;font-size:12px}
+.section-title{margin:30px 0 16px;border-left:5px solid #f58220;padding-left:12px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.categories button{padding:9px 15px;border:1px solid #ddd;background:white;border-radius:20px;cursor:pointer}
+.categories button.active,.categories button:hover{background:#f58220;color:#111;border-color:#f58220}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border-radius:8px;overflow:hidden;border:1px solid #eee}
+.card img{width:100%;height:175px;object-fit:cover;background:#ddd}
+.card-body{padding:17px}
+.card h3{font-size:18px;margin:7px 0}
+.card p{font-size:13px;color:#666}
+.card button{margin-top:12px;background:#f58220;border:0;padding:9px 13px;border-radius:4px;font-weight:bold;cursor:pointer}
+.meta{font-size:11px;color:#888}
+.ad{background:#eee;border:1px dashed #aaa;padding:25px;text-align:center;color:#777;margin:25px 0}
+.article{display:none;background:white;padding:25px;border-radius:8px}
+.article h1{font-size:30px;margin:12px 0}
+.article p{margin:15px 0}
+.article img{width:100%;max-height:400px;object-fit:cover}
+.back{background:#f58220;border:0;padding:10px 15px;cursor:pointer;margin-bottom:15px}
+footer{background:#111;color:#ddd;padding:35px 5%;margin-top:45px}
+footer a{color:#f58220;margin-right:15px}
+.empty{padding:25px;background:white;border-radius:8px}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.head{flex-wrap:wrap}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{padding:30px 20px}.card img{height:200px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">NAIJAPULSE | NEWS • ENTERTAINMENT • SPORTS • TECHNOLOGY</div>
+<div class="head">
+<div class="logo">Naija<span>Pulse</span></div>
+<input class="search" id="search" placeholder="Search news..." oninput="render()">
+</div>
+<nav>
+<a href="#" onclick="filterNews('All')">Home</a>
+<a href="#" onclick="filterNews('Entertainment')">Entertainment</a>
+<a href="#" onclick="filterNews('Celebrity')">Celebrity</a>
+<a href="#" onclick="filterNews('Football')">Football</a>
+<a href="#" onclick="filterNews('Technology')">Technology</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="tag">WELCOME TO NAIJAPULSE</div>
+<h1>The latest stories. The biggest conversations.</h1>
+<p>Your destination for Nigerian entertainment, celebrity updates, football and technology news.</p>
+</section>
+
+<div class="ad">Advertisement</div>
+
+<h2 class="section-title">Explore News</h2>
+<div class="categories">
+<button class="active" onclick="filterNews('All',this)">All</button>
+<button onclick="filterNews('Entertainment',this)">Entertainment</button>
+<button onclick="filterNews('Celebrity',this)">Celebrity</button>
+<button onclick="filterNews('Football',this)">Football</button>
+<button onclick="filterNews('Technology',this)">Technology</button>
+</div>
+
+<section id="home">
+<h2 class="section-title">Latest Stories</h2>
+<div class="grid" id="news"></div>
+</section>
+
+<section class="article" id="article">
+<button class="back" onclick="closeArticle()">← Back to news</button>
+<div id="articleContent"></div>
+</section>
+
+</main>
+
+<footer>
+<h2>Naija<span style="color:#f58220">Pulse</span></h2>
+<p>Your daily destination for news and entertainment.</p>
+<br>
+<a href="index.html">Home</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
+<p style="margin-top:20px">© 2026 NaijaPulse. All rights reserved.</p>
+</footer>
+
+<script>
+let articles = [
+{title:"Welcome to NaijaPulse",category:"Entertainment",date:"19 December 2026",image:"",description:"Your new destination for entertainment, football, celebrity and technology news.",body:"Welcome to NaijaPulse. We are building a platform for original, accurate and engaging news coverage. Visit regularly for fresh stories."},
+{title:"The changing world of African entertainment",category:"Entertainment",date:"19 December 2026",image:"",description:"Discover the stories shaping entertainment across Africa.",body:"African entertainment continues to evolve, with creators, filmmakers and musicians reaching new audiences. This is an introductory sample story. Replace it with original reporting and verified information."},
+{title:"Football: The stories fans are following",category:"Football",date:"19 December 2026",image:"",description:"Football conversations, match reports and analysis.",body:"Follow football news, team updates and match analysis on NaijaPulse. This sample article must be replaced with independently verified reporting."},
+{title:"Technology and innovation in Nigeria",category:"Technology",date:"19 December 2026",image:"",description:"Explore technology, digital business and innovation.",body:"Technology is creating new opportunities for businesses and individuals. NaijaPulse will cover important developments with context and useful explanations."},
+{title:"Celebrity conversations across Africa",category:"Celebrity",date:"19 December 2026",image:"",description:"People, personalities and entertainment headlines.",body:"Get celebrity interviews, profiles and verified entertainment updates. This is sample content, not a report of a real event."}
+];
+
+let active="All";
+
+function render(){
+const query=document.getElementById("search").value.toLowerCase();
+let filtered=articles.filter(a=>
+(active==="All"||a.category===active)&&
+(a.title+" "+a.description+" "+a.category).toLowerCase().includes(query)
+);
+document.getElementById("news").innerHTML=filtered.length?filtered.map((a,i)=>`
+<div class="card">
+<div style="height:175px;background:#222;display:grid;place-items:center;color:#f58220;font-size:38px;font-weight:bold">NP</div>
+<div class="card-body">
+<div class="meta">${a.category} · ${a.date}</div>
+<h3>${escapeHTML(a.title)}</h3>
+<p>${escapeHTML(a.description)}</p>
+<button onclick="openArticle(${articles.indexOf(a)})">Read Article</button>
+</div></div>`).join(""):'<div class="empty">No stories found.</div>';
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function filterNews(category,button){
+active=category;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+render();
+document.getElementById("home").style.display="block";
+document.getElementById("article").style.display="none";
+}
+
+function openArticle(i){
+let a=articles[i];
+document.getElementById("home").style.display="none";
+document.getElementById("article").style.display="block";
+document.getElementById("articleContent").innerHTML=`
+<div class="meta">${a.category} · ${a.date}</div>
+<h1>${escapeHTML(a.title)}</h1>
+<p>${escapeHTML(a.description)}</p>
+<div class="ad">Advertisement</div>
+<p>${escapeHTML(a.body)}</p>`;
+window.scrollTo(0,0);
+}
+
+function closeArticle(){
+document.getElementById("article").style.display="none";
+document.getElementById("home").style.display="block";
+}
+render();
+</script>
+
+</body>
+</html>
